@@ -2,6 +2,11 @@ services:
   frontend:
     image: nginx:latest
     container_name: template-frontend
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
     ports: 
       - "80:80"
 #     - "443:443"
@@ -15,8 +20,13 @@ services:
   nocodb:
     image: nocodb/nocodb:latest
     container_name: template-nocodb
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
     environment:
-      NC_DB: 'pg://db:5432?u=nocodb&p=${POSTGRES_PASSWORD}&d=nocodb'
+      NC_DB: 'pg://db:5432?u=${POSTGRES_USER}&p=${POSTGRES_PASSWORD}&d=${POSTGRES_DB}'
       NC_SITE_URL: 'http://crm.localhost'
       NC_DISABLE_MUX: 'true'
     depends_on:
@@ -37,6 +47,11 @@ services:
   db:
     image: postgres:17.10
     container_name: template-db
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
     environment:
       POSTGRES_USER: ${POSTGRES_USER}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
@@ -45,7 +60,7 @@ services:
       - postgres_data:/var/lib/postgresql/data
     restart: unless-stopped
     healthcheck:
-      test: ['CMD-SHELL', 'pg_isready -U nocodb -d nocodb']
+      test: ['CMD-SHELL', 'pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}']
       interval: 10s
       timeout: 5s
       retries: 5
