@@ -1,12 +1,14 @@
+x-logging-template: &logging-template
+  driver: json-file
+  options:
+    max-size: "30m" #храним 5 файлов по 30 мегабайт
+    max-file: "5"
+
 services:
   frontend:
     image: nginx:latest
     container_name: template-frontend
-    logging:
-      driver: json-file
-      options:
-        max-size: "10m"
-        max-file: "3"
+    logging: *logging-template
     ports: 
       - "80:80"
 #     - "443:443"
@@ -20,11 +22,7 @@ services:
   nocodb:
     image: nocodb/nocodb:latest
     container_name: template-nocodb
-    logging:
-      driver: json-file
-      options:
-        max-size: "10m"
-        max-file: "3"
+    logging: *logging-template
     environment:
       NC_DB: 'pg://db:5432?u=${POSTGRES_USER}&p=${POSTGRES_PASSWORD}&d=${POSTGRES_DB}'
       NC_SITE_URL: 'http://crm.localhost'
@@ -47,11 +45,7 @@ services:
   db:
     image: postgres:17.10
     container_name: template-db
-    logging:
-      driver: json-file
-      options:
-        max-size: "10m"
-        max-file: "3"
+    logging: *logging-template
     environment:
       POSTGRES_USER: ${POSTGRES_USER}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
