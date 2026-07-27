@@ -15,7 +15,7 @@ The project demonstrates service isolation, Docker networking, and traffic routi
 
 1. Clone the repository:
    ```bash
-   git clone [https://github.com/SokolanArthur/web-crm-deploy-stack.git](https://github.com/SokolanArthur/web-crm-deploy-stack.git)
+   git clone https://github.com/SokolanArthur/web-crm-deploy-stack.git
    cd web-crm-deploy-stack
    ```
 
@@ -50,7 +50,7 @@ The project demonstrates service isolation, Docker networking, and traffic routi
 
 1. Склонируйте репозиторий:
    ```bash
-   git clone [https://github.com/SokolanArthur/web-crm-deploy-stack.git](https://github.com/SokolanArthur/web-crm-deploy-stack.git)
+   git clone https://github.com/SokolanArthur/web-crm-deploy-stack.git
    cd web-crm-deploy-stack
    ```
 
